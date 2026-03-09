@@ -1,40 +1,78 @@
-type User = {
+interface User {
+  type: 'user';
   name: string;
   age: number;
   group: string;
-};
+}
 
-const persons: User[] = [
+interface Admin {
+  type: 'admin';
+  name: string;
+  age: number;
+  role: string;
+}
+
+type Person = User | Admin;
+
+const persons: Person[] = [
   {
+    type: 'admin',
     name: 'Иван Петров',
     age: 27,
-    group: 'SEO-специалист',
+    role: 'Administrator',
   },
   {
+    type: 'user',
     name: 'Марат Aляуддинов',
     age: 20,
     group: 'Музыкант',
   },
   {
+    type: 'user',
     name: 'Анна Смирнова',
     age: 30,
     group: 'Семья',
   },
   {
+    type: 'user',
     name: 'Дмитрий Козлов',
     age: 25,
     group: 'Друзья',
   },
   {
+    type: 'user',
     name: 'Ольга Иванова',
     age: 35,
     group: 'Работа',
   },
 ];
 
-const logPerson = (user: User) => {
-  console.log(`${user.name}, ${user.age}`);
+const isAdmin = (person: Person): person is Admin => {
+  return person.type === 'admin';
 };
 
+const isUser = (person: Person): person is User => {
+  return person.type === 'user';
+};
+
+const logPerson = (person: Person) => {
+  let information: string = '';
+
+  if (isAdmin(person)) {
+    information = person.role;
+  }
+
+  if (isUser(person)) {
+    information = person.group;
+  }
+
+  console.log(` - ${person.name}, ${person.age}, ${information}`);
+};
+
+console.log('Admins:');
+persons.filter(isAdmin).forEach(logPerson);
+
+console.log();
+
 console.log('Users:');
-persons.forEach(logPerson);
+persons.filter(isUser).forEach(logPerson);
